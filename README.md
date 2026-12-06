@@ -88,7 +88,7 @@ Then follow the notebooks in order. They were run in a cloud sandbox and show th
 
 ## How this was made
 
-I conceived and led the project, chose the research questions and methods, and reviewed the results. Data processing and much of the analysis code were done with the help of Claude. Every number in the report is footnoted to the recorded computation that produced it. The project started as an entry to the NASA Space Apps Challenge 2026 (Planet X and SPHEREx challenge).
+I conceived and led the project: I defined the research questions, the scope of each stage and the overall research design, and reviewed the results. Data processing and much of the analysis code were done with the help of Claude. Every number in the report is footnoted to the recorded computation that produced it. The project started as an entry to the NASA Space Apps Challenge 2026 (Planet X and SPHEREx challenge).
 
 ## Author
 
