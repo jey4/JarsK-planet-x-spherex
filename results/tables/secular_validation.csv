@@ -1,0 +1,3 @@
+check,numeric,analytic
+giant-planet precession a=500 e=0.3 (rad/Gyr),0.23367201118506092,0.23367201110579716
+Planet Nine secular precession a=1200 (rad/Gyr),0.25845472151374216,0.2581815859231985

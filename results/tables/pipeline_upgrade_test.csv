@@ -1,0 +1,5 @@
+config,noise_scale,threshold,V50,median_snr_V18.5-19,clusters_above_thr,minutes
+"A baseline: Gaussian, integer, single-pass cubic",1.1058,6.41,17.9635,3.7288,41,3.0096
+B EPSF filter,1.1425,7.5076,17.8705,3.8848,42,2.9415
+C EPSF + half-pixel shifts,0.9866,7.9403,17.9414,4.118,47,3.613
+D EPSF + half-pixel + joint two-pass static sky (quartic),1.0105,5.9938,18.2843,3.5952,5,3.6331

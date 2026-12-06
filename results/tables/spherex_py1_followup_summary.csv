@@ -1,0 +1,2 @@
+frames,mjd_start,mjd_end,trial_orbits,noise_scale,threshold,max_snr,pixels_above_threshold,aug_candidates_reappearing_within_3px,aug_candidates
+110,61101.4676,61114.0979,3986,1.1378,10.3132,10.4779,1,0,14

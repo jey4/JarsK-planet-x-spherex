@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Where to Look for Planet X: a Bayesian search status for Planet Nine and Planet Y with a first real SPHEREx search"
+authors:
+  - family-names: Chupryna
+    given-names: Ivan
+    alias: JarsK
+version: 1.0.0
+date-released: 2026-12-06
+license: MIT
+repository-code: "https://github.com/jey4/JarsK-planet-x-spherex"
+keywords:
+  - Planet Nine
+  - Planet Y
+  - SPHEREx
+  - Bayesian inference
+  - search theory
+  - shift-and-stack
+  - trans-Neptunian objects

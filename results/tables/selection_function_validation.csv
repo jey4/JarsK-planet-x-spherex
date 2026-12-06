@@ -1,0 +1,6 @@
+model,cv_logloss,cv_auc,mean_pdet
+"learned per-pixel, width 0.15",0.23643,0.96772,0.78454
+"learned per-pixel, width 0.25",0.19535,0.96675,0.78416
+"learned per-pixel, width 0.35",0.19113,0.96597,0.7842
+"learned per-pixel, width 0.5",0.20339,0.96476,0.7842
+zone model (v8),0.78351,0.87372,0.76448

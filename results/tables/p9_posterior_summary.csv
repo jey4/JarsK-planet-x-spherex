@@ -1,0 +1,10 @@
+quantity,value
+P(null | P9) optical,0.2174
+P(null | P9) optical+SPHEREx,0.1933
+KDE bandwidth deg,2.0
+prior 90% area deg2,6080.0
+optical 90% area deg2,4678.0
+posterior 90% area deg2,4423.0
+posterior 50% area deg2,1011.0
+peak RA,64.7
+peak Dec,13.9

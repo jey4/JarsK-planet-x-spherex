@@ -1,0 +1,5 @@
+stage,P(null so far | Planet Y),"KL step, full params (bits)","KL step, sky only (bits)",90% sky area (deg2)
+Prior (Planet Y),1.0,,,26051.67475
+"+ ZTF, DES, Pan-STARRS null",0.16955,2.31946,1.94979,6633.77697
++ SPHEREx null,0.08645,0.77747,0.49728,7748.35893
++ Rubin null (forecast),0.06129,0.49296,0.43571,3048.31452

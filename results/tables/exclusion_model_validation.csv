@@ -1,0 +1,8 @@
+quantity,published,this_model,source,difference
+fraction of the BB21 range excluded by ZTF+DES+PS1,0.78,0.7252890150341459,"Brown, Holman & Batygin 2024",-0.05471098496585414
+detection efficiency for V<20.5,0.94,0.894442101483679,same,-0.04555789851632097
+detection efficiency at V=21.5,0.5,0.6619160999939192,same,0.1619160999939192
+median a of remaining (AU),500.0,493.25759779665475,same,-6.74240220334525
+median mass of remaining (Earth masses),6.6,6.459741685793983,same,-0.14025831420601698
+median current distance of remaining (AU),550.0,578.6198096730982,same,28.61980967309819
+median V of remaining,22.0,22.041468686655776,same,0.041468686655775855

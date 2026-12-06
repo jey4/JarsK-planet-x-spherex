@@ -1,0 +1,2 @@
+windows,usable_windows,failed_windows,clusters_usable,static_artefacts,transient_clusters,posterior_mass_searched,posterior_mass_excluded,excluded_percent,cpu_hours_full_search,windows_full_search
+20,16,4,34,0,34,0.00010463366475537406,4.165673568036726e-05,0.004165673568036726,18808.286591237647,414562.1691858947

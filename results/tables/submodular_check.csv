@@ -1,0 +1,4 @@
+pointings k,greedy,best by exhaustive search,greedy / exhaustive,proven guarantee (1-1/e),greedy / data-dependent upper bound
+2,0.00392,0.00392,1.0,0.63212,0.51477
+3,0.0058,0.0058,1.0,0.63212,0.60075
+4,0.00715,0.00715,0.9998,0.63212,0.6008

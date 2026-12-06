@@ -1,0 +1,7 @@
+stage,P(null so far | P9),"KL step, full params (bits)","KL step, sky only (bits)","KL from prior, full (bits)",90% sky area (deg2)
+Prior (Brown 2023),1.0,,,0.0,5720.62549
++ ZTF null,0.43827,1.19011,0.18777,1.19011,5264.04974
++ DES null,0.38794,0.17599,0.12402,1.36609,4901.47489
++ Pan-STARRS null,0.2174,0.83548,0.14879,2.20158,4230.03997
++ SPHEREx null,0.19333,0.09542,0.05198,2.297,4028.6095
++ Rubin null (forecast),0.05899,1.31909,0.86795,3.64043,2927.45623

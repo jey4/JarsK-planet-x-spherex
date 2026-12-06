@@ -1,0 +1,2 @@
+field_ra,field_dec,frames,days,trial_orbits,searched_pixels,tests,threshold_sigma,max_snr,pixels_above_threshold,V50,V90,star_mask_share,snr_scale_std
+253.125,-34.229,129,18.26,22285,11275,251263375,5.7693,8.2104,110,18.7083,18.5261,0.3197,1.1062

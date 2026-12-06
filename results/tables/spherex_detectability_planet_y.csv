@@ -1,0 +1,9 @@
+population,atmosphere,galactic_mask_deg,single_channel,shift_and_stack
+"Planet Y, full range",methane,10,0.17871,0.60986
+"Planet Y, full range",methane,0,0.21227,0.72137
+"Planet Y, full range",gray,10,0.53713,0.8343
+"Planet Y, full range",gray,0,0.63559,0.98554
+"Planet Y, not yet excluded",methane,10,0.10764731847274332,0.3629441624365482
+"Planet Y, not yet excluded",methane,0,0.20370779077466342,0.6755683072169499
+"Planet Y, not yet excluded",gray,10,0.31841756786581327,0.5254358861178547
+"Planet Y, not yet excluded",gray,0,0.5945707349371,0.9567976164202163
