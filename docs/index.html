@@ -1027,10 +1027,9 @@ function wire(){
   let t;window.addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(()=>{measure();update();if(mode!=="orbits")drawScene(M);},80);});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{update();if(mode!=="orbits")drawScene(M);});
 }
-function start(saved){if(saved&&saved.S)S={...DEF,...saved.S};buildControls();syncControls();wire();setMode(location.hash.slice(1)||"orbits",false);
-  window.claude?.hot?.snapshot?.(()=>({S}));}
+function start(saved){if(saved&&saved.S)S={...DEF,...saved.S};buildControls();syncControls();wire();setMode(location.hash.slice(1)||"orbits",false);}
 window.__px={FGAL,FEXCL,PYPOP,covTest,TSAS,POP,population,poleTest,radiusFromMass,vMag,snr,motion,rayleigh,galLat,planck,ETNO,RE_AU,rAt,nuFromM,fields,ecl2equ,setMode,get M(){return M;}};
-if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
+start({});
 </script>
 </body>
 </html>

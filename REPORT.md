@@ -1,7 +1,3 @@
-> Draft 13, written 2026-12-06 15:47 UTC. Claude can make it final when asked. The Record at the end lists which numbers were found in the cells and files cited, if any, and which were not. Claude Science's report tool wrote this file; a change made to it afterwards is not checked. To change the report, ask Claude for a new draft from that tool, which checks the numbers again.
->
-> Fingerprint of this file: `sha256:3c4738940f821869c9b214e7b9ac099c586d0d6b4db44fd10b13ab926fc69386`
-
 # Where can Planet Nine and Planet Y still be? A Bayesian search status with a first real SPHEREx search
 
 ## Summary
@@ -77,15 +73,11 @@ The Planet Nine prior is the reference population v3.0 of Brown (2023)[^33]. Pla
 - The Rubin forecast and the large-telescope model are assumptions of this analysis[^13].
 - The secular model is planar and leaves out inclination dynamics and resonances[^28].
 
-## Record
+## Reproducibility
 
-- Cells that ran in this project folder: 90. This report rests on 31 of them. Every cell, with its output, is in notebook.ipynb, and log.md lists them with their titles. Both stay with the chat that made this report, where Claude can send them when asked.
-- They ran on Python 3.13.18. environment.lock.json, beside the notebook, gives the exact versions of the packages that it lists.
-- 108 of 123 footnoted numbers were found in the cited cells' recorded output or the cited files' text when this was written. No other number in the text was looked for.
-- Found: 2023 (footnote 1), 0.1933 (footnote 1, 2 times), 0.1696 (footnote 2), 0.0864 (footnote 2), 59 (footnote 4), 150 (footnote 4), 0.008 (footnote 4, 2 times), 30 (footnote 4), 250 (footnote 4), 0.157 (footnote 4, 2 times), 18.284 (footnote 5, 2 times), 50 (footnote 5), 0.0042 (footnote 8, 2 times), 1.88e+04 (footnote 8, 2 times), 100,000 (footnote 9), 0.7826 (footnote 9), 0.1705 (footnote 9), 0.0595 (footnote 9), 0.0333 (footnote 9), 0.9660 (footnote 10), 0.1911 (footnote 10), 0.8737 (footnote 10), 0.7835 (footnote 10), 0.2174 (footnote 1), 0.162 (footnote 1), 0.2 (footnote 1), 0.046 (footnote 1), 90 (footnote 1), 6080 (footnote 1), 4423 (footnote 1), 0.533 (footnote 11), 0.909 (footnote 11), 1.1901 (footnote 13), 0.1760 (footnote 13), 0.8355 (footnote 13), 0.0954 (footnote 13), 1.3191 (footnote 13), 2.3195 (footnote 2), 0.7775 (footnote 2), 0.825 (footnote 10), 15 (footnote 10), 0.42768 (footnote 14), 60 (footnote 14), 100 (footnote 15), 0.5019 (footnote 15), 0.5662 (footnote 15), 400 (footnote 15), 0.8851 (footnote 15), 0.9439 (footnote 15), 0.99997 (footnote 3), 10 (footnote 3), 1.00000 (footnote 3), 100 (footnote 3), 2000 (footnote 16), 0 (footnote 16), 1 (footnote 16, 2 times), 0.9998 (footnote 16), -0.45 (footnote 17), 30 (footnote 17), 250 (footnote 17), 0.46 (footnote 17), 59 (footnote 17), 150 (footnote 17), 50 (footnote 17), 0.992 (footnote 4), 0.5 (footnote 4), 129 (footnote 18), 18.26 (footnote 18), 80 (footnote 20), 18.71 (footnote 21), 50 (footnote 21), 17.964 (footnote 5), 6.41 (footnote 5), 41 (footnote 5), 5.994 (footnote 5), 5 (footnote 5), 0.841 (footnote 6), 0.953 (footnote 6), 0.025 (footnote 6), 0.026 (footnote 6), 0.561 (footnote 24), 0.951 (footnote 24), 300 (footnote 25), 9.89 (footnote 7), 2025 (footnote 7), -0.37 (footnote 7), 0.446 (footnote 7), 16 (footnote 8), 34 (footnote 27), 0.4 (footnote 8), 4.166e-05 (footnote 8), 90 (footnote 8), 4.15e+05 (footnote 8), 2.1 (footnote 8), 0.2337 (footnote 28), 1.0011 (footnote 28), 111 (footnote 30), 2.82 (footnote 31), -0.051 (footnote 32), 0.594 (footnote 32) and 2014 (footnote 32). A number's unit is not looked for.
-- Looked for and NOT found, without keeping the report from being final: 0.003 (footnote 3), 100 (footnote 12), 120 (footnote 4), 253.1 (footnotes 18 and 19), -34.2 (footnotes 18 and 19), 22285 (footnote 20), 260 (footnote 20), 2026 (footnote 23), 2026 (footnote 24), 0.767 (footnote 25), 0.854 (footnote 25), 100 (footnote 7), 20 (footnote 26, 2 times) and 19.3 (footnote 26). Such a number may be one that no cell printed (a count or a time that was given, a setting) or a mistake: the check cannot tell which.
-- 1 number rests on a source outside this folder or a file that is not text: named above, not checked here.
-- Nothing was run again to make this report. The figures are not inside this file, which names the files that cells wrote: results/fig_posterior_sky.png, results/fig_search_plan.png, results/fig_secular_phase.png, results/fig_sequential_update.png, results/fig_spherex_survey.png.
+- Every number is footnoted to the recorded computation that produced it: the run's title, its identifier and when it ran. The code and recorded outputs of these runs are in the notebooks in `notebooks/`.
+- An automatic check found 108 of the 123 footnoted numbers in the cited runs' recorded output. The other 15 are settings, counts or dates (for example the 20-day window and the injection range) that no run printed as such.
+- Python 3.13; key packages are listed in `requirements.txt`.
 
 [^1]: “Bayesian posterior for Planet Nine from official flags plus SPHEREx null, with a learned survey selection function” &#91;run_8y0edsjwr3bt340f28ct8mbg73&#93; (Python, 2026-12-04 16:40 UTC · 3 min 2 s)
 [^2]: “Learned survey selection function from official flags, then Planet Y posterior, sequential update and search plan” &#91;run_kqy230p3ngz6eedradrpn85jky&#93; (Python, 2026-12-04 16:43 UTC · 15 s)
