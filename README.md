@@ -3,12 +3,13 @@
 # Where to Look for Planet X
 
 **Where can Planet Nine and Planet Y still hide, and how should we search for them?**<br>
-A Bayesian sky map, a search plan with a proven guarantee, and a search of real NASA SPHEREx images.
+A Bayesian sky map, a search plan with a proven guarantee, a search of real NASA SPHEREx images, and a new exact fast-stacking algorithm.
 
 [![Live demo](https://img.shields.io/badge/demo-live-f5a623?style=for-the-badge)](https://jey4.github.io/JarsK-planet-x-spherex/)
 [![Report](https://img.shields.io/badge/report-read-4c8eda?style=for-the-badge)](REPORT.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f?style=for-the-badge)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776ab?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
+[![Tests](https://github.com/jey4/JarsK-planet-x-spherex/actions/workflows/tests.yml/badge.svg)](https://github.com/jey4/JarsK-planet-x-spherex/actions/workflows/tests.yml)
 [![Data: NASA SPHEREx](https://img.shields.io/badge/data-NASA%20SPHEREx-0b3d91?style=for-the-badge)](https://irsa.ipac.caltech.edu/Missions/spherex.html)
 
 <a href="https://jey4.github.io/JarsK-planet-x-spherex/"><img src="assets/demo.gif" alt="Interactive demo: distant orbits, the shrinking Bayesian sky map, and secular dynamics" width="100%"></a>
@@ -40,7 +41,9 @@ This project asks four questions:
 | Real SPHEREx search depth (pilot field, 50 % completeness) | **V = 18.3** |
 | False candidates after pipeline upgrade | **41 → 5** |
 | Pilot candidates surviving follow-up in other SPHEREx passes | **0** |
-| Cost of a complete two-pass search of the 90 % region | **~19,000 CPU-hours** (~2 CPU-years) |
+| Survey candidates followed up | **34**: 22 testable, **0** confirmed |
+| New tree stacking vs. brute force | **3.5×** faster (2.6–4.4×), identical maps |
+| Cost of a complete two-pass search of the 90 % region | **~5,700 CPU-hours** with tree stacking (was ~19,000) |
 
 No planet was found. The outcome is a tested search pipeline, measured limits, and a costed plan for a complete search.
 
@@ -84,15 +87,30 @@ flowchart LR
 
 **3. Orbit clustering test.** A Bayes factor compares clustered and uniform orbit orientations, with each body restricted to where surveys could have seen it. It is calibrated on synthetic skies.
 
-**4. SPHEREx moving-object search** ([`src/spherex_pipeline.py`](src/spherex_pipeline.py)).
+**4. SPHEREx moving-object search** ([`src/planetx/pipeline.py`](src/planetx/pipeline.py)).
 - Images are resampled to a common grid.
 - A per-pixel static-sky model in log-wavelength is fitted jointly across passes.
 - A matched filter combines the instrument's effective PSF with a reflected-sunlight spectrum.
-- Frames are shift-and-stacked along trial orbits at 80–260 AU, with exact Earth parallax.
+- Frames are shift-and-stacked along trial orbits at 80–260 AU, with exact Earth parallax, using exact tree stacking.
 - Thresholds come from time-scrambled data, and completeness from synthetic planets injected through the whole pipeline.
 - Every candidate is followed along its allowed orbits into other passes and compared with control tracks.
 
 **5. Secular dynamics.** Gauss ring–ring averaging is validated against the analytic precession rate and Laplace–Lagrange theory.
+
+## New: exact tree stacking
+
+Brute-force shift-and-stack adds every frame once for every trial orbit: *trials × frames* image additions. Over a few days, though, many different orbits move the image by exactly the same rounded amounts, so their partial sums are identical.
+
+[`TreeStacker`](src/planetx/tree_stack.py) uses this:
+1. sort frames in time and cut them into short blocks;
+2. inside each block, build every partial sum **once per distinct offset pattern** with a binary tree of half-blocks;
+3. for each orbit, add one stored block sum per block instead of one image per frame.
+
+The offsets are exactly those of the brute-force search, so the result is identical (here to within 4 × 10⁻⁶, floating-point summation order). The scheme follows the same idea as fast dedispersion in radio astronomy — the Fast Dispersion Measure Transform (Zackay & Ofek 2017) and Efficient Summation of Arbitrary Masks (Gupta et al. 2025) — here adapted to moving-object tracks with exact, non-linear Earth parallax and half-pixel sampling.
+
+<p align="center"><img src="results/figures/fig_tree_and_followup.png" width="90%" alt="Tree stacking speed and candidate follow-up"></p>
+
+On four real survey windows the search runs **2.6–4.4× faster** (median 3.5×), which cuts the estimated cost of a complete SPHEREx search for Planet Y from about 19,000 to about **5,700 CPU-hours**. Panel b shows the follow-up of all 34 survey candidates in their fields' other frames. One reached p = 0.03, about what chance gives among 22 tests, and none passes the threshold corrected for 34 candidates.
 
 ## Beyond astronomy
 
@@ -110,19 +128,27 @@ The core task is finding a faint, moving signal in noisy multi-band imagery, and
 ```bash
 git clone https://github.com/jey4/JarsK-planet-x-spherex.git
 cd JarsK-planet-x-spherex
-pip install -r requirements.txt
+pip install -e .
 
-# download SPHEREx cutouts of the pilot field (August 2026 pass, ~130 images, ~0.5 GB)
-python scripts/download_cutouts.py --ra 253.125 --dec -34.229 --size 0.25 \
-    --mjd-min 61260 --mjd-max 61280 --out data/cutouts/pilot
+# 1. one-minute check on a synthetic field: brute force vs. tree stacking, and the injected mover
+planetx demo
+
+# 2. real data: download SPHEREx cutouts of the pilot field (August 2026 pass, ~130 images, ~0.5 GB) and search them
+planetx download --ra 253.125 --dec -34.229 --mjd-min 61260 --mjd-max 61280 --out data/cutouts/pilot
+planetx search --frames data/cutouts/pilot --ra 253.125 --dec -34.229 --out results/pilot
 ```
 
-Then open the notebooks in order. They show their recorded outputs. File paths inside them point to the original cache folder, so set them to your download folder before re-running.
+Run the tests with `pip install -e ".[test]" && pytest`. For the full analysis, open the notebooks in order (`pip install -e ".[notebooks]"`). They show their recorded outputs. File paths inside them point to the original cache folder, so set them to your download folder before re-running.
 
 ## Repository layout
 
 ```
-├── src/spherex_pipeline.py       moving-object search module for SPHEREx images
+├── src/planetx/
+│   ├── pipeline.py               SPHEREx frames, static sky, matched filter, geometry, brute-force stacking
+│   ├── tree_stack.py             exact tree stacking
+│   ├── synthetic.py              synthetic field for demos and tests
+│   └── cli.py                    `planetx demo | download | search`
+├── tests/                        pytest suite, run on every push by GitHub Actions
 ├── scripts/download_cutouts.py   fetch SPHEREx QR3 cutouts of a field from NASA/IPAC IRSA
 ├── notebooks/
 │   ├── 01_bayesian_posterior_and_search_plan.ipynb
@@ -133,14 +159,16 @@ Then open the notebooks in order. They show their recorded outputs. File paths i
 │   └── figures/                  all figures (PNG)
 ├── data/                         Planet Y population, sky maps, distant-TNO elements
 ├── docs/index.html               interactive demo (served by GitHub Pages)
+├── docs/onepager.pdf             one-page summary
 └── REPORT.md                     full report; every number footnoted to the run that produced it
 ```
 
 ## Limitations
 
 - **Coverage.** The ten-field survey covers a tiny part of the sky: 0.0042 % of the remaining Planet Y probability.
-- **Unfollowed candidates.** Its 34 single-window candidates were checked only at a fixed sky position, not followed along their orbits.
+- **Weak candidate follow-up.** The 34 survey candidates were followed along their orbits, but the 0.25° cutouts hold only part of each predicted track: 12 candidates could not be tested at all, and the tested ones are covered on a median 6.5 % of their possible orbits. A decisive check needs larger cutouts.
 - **Survey thresholds.** They rest on two scrambled searches per window, so the faintest depths are lower limits.
+- **Speed benchmark.** Measured on four windows on one 2-core machine; the cost estimate assumes stacking dominates run time, as it did here.
 - **Clustering test.** It uses a coarse selection mask, not each survey's full pointing history.
 - **Secular model.** It is planar.
 - **Review.** None of this has been peer reviewed.
@@ -152,6 +180,8 @@ Then open the notebooks in order. They show their recorded outputs. File paths i
 - Siraj, A., Chyba, C. F. & Tremaine, S. Planet Y. *MNRAS Letters*. [doi:10.1093/mnrasl/slaf091](https://doi.org/10.1093/mnrasl/slaf091)
 - SPHEREx in-flight performance. [arXiv:2511.02985](https://arxiv.org/abs/2511.02985)
 - Distant TNO orbits — NASA/JPL Small-Body Database.
+- Zackay, B. & Ofek, E. O. (2017). An accurate and efficient algorithm for detection of radio bursts with an unknown dispersion measure. *ApJ* 835, 11.
+- Gupta, V., Bannister, K. W., Flynn, C. & James, C. (2025). Efficient Summation of Arbitrary Masks – ESAM. *PASA*.
 
 ## Citing
 
