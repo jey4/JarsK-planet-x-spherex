@@ -4,7 +4,7 @@ Stages: load cutouts -> common grid -> static-sky model -> matched filter (Gauss
 -> robust per-frame normalisation -> shift-and-stack over trial orbits (integer or half-pixel)
 -> empirical threshold from time-scrambled searches -> injection-recovery.
 """
-import json, struct, warnings
+import warnings
 import numpy as np
 from astropy.io import fits
 from astropy.wcs import WCS
@@ -27,13 +27,6 @@ def grid_wcs(ra0, de0, npix):
     w.wcs.crpix = [(npix+1)/2, (npix+1)/2]; w.wcs.cdelt = [-PIXDEG, PIXDEG]; return w
 
 
-def unpack(binfiles, outdir):
-    import os; os.makedirs(outdir, exist_ok=True); index = []
-    for p in binfiles:
-        raw = open(p, "rb").read(); n = struct.unpack("<Q", raw[:8])[0]; idx = json.loads(raw[16:16+n].decode()); off = 16 + n
-        for rec in idx:
-            fn = f"{outdir}/{len(index):03d}_{rec['obs']}_{rec['band'][-2:]}.fits"; open(fn, "wb").write(raw[off:off+rec["size"]]); off += rec["size"]; rec["file"] = fn; index.append(rec)
-    return index
 
 
 def epsf_native(h, cx_det, cy_det):

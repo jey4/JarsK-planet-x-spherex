@@ -11,7 +11,7 @@ A Bayesian sky map, a search plan with a proven guarantee, and a search of real 
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776ab?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
 [![Data: NASA SPHEREx](https://img.shields.io/badge/data-NASA%20SPHEREx-0b3d91?style=for-the-badge)](https://irsa.ipac.caltech.edu/Missions/spherex.html)
 
-<a href="https://jey4.github.io/JarsK-planet-x-spherex/"><img src="assets/demo_orbits.jpg" alt="Interactive demo: orbits of distant trans-Neptunian objects and a hypothetical Planet X" width="100%"></a>
+<a href="https://jey4.github.io/JarsK-planet-x-spherex/"><img src="assets/demo.gif" alt="Interactive demo: distant orbits, the shrinking Bayesian sky map, and secular dynamics" width="100%"></a>
 
 <sub>Interactive demo: 111 distant trans-Neptunian objects from NASA/JPL, a configurable Planet X and its detectability by SPHEREx. <a href="https://jey4.github.io/JarsK-planet-x-spherex/">Open it →</a></sub>
 

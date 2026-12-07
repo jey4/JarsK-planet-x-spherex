@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "planetx"
+version = "1.1.0"
+description = "Search for distant moving planets in NASA SPHEREx spectral images"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Ivan Chupryna"}]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "astropy>=6.0", "pandas>=2.0"]
+
+[project.optional-dependencies]
+notebooks = ["matplotlib>=3.8", "healpy>=1.16", "jupyter"]
+test = ["pytest>=7"]
+
+[project.scripts]
+planetx = "planetx.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/jey4/JarsK-planet-x-spherex"
+Demo = "https://jey4.github.io/JarsK-planet-x-spherex/"
+
+[tool.setuptools.packages.find]
+where = ["src"]

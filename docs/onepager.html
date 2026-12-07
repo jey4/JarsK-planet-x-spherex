@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Where to Look for Planet X — one-page summary</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #e8ecf2; background: #0b0f17; }
+.page { width: 210mm; height: 297mm; padding: 14mm 14mm 12mm; display: flex; flex-direction: column; gap: 5mm; }
+h1 { font-size: 25pt; margin: 0; letter-spacing: -0.4px; }
+.sub { color: #9fb0c8; font-size: 10.5pt; margin-top: 1.5mm; line-height: 1.4; }
+.hero { width: 100%; height: 62mm; object-fit: cover; border-radius: 3mm; border: 1px solid #1f2a3a; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.kpi { background: #121a27; border: 1px solid #1f2a3a; border-radius: 2.5mm; padding: 3mm; }
+.kpi b { display: block; font-size: 16pt; color: #f5a623; font-weight: 650; }
+.kpi span { font-size: 7.8pt; color: #9fb0c8; line-height: 1.3; display: block; margin-top: 1mm; }
+h2 { font-size: 11pt; margin: 0 0 1.5mm; color: #f5a623; text-transform: uppercase; letter-spacing: 0.8px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+p, li { font-size: 8.8pt; line-height: 1.45; color: #d3dbe6; margin: 0; }
+ul { margin: 0; padding-left: 4.5mm; }
+li { margin-bottom: 1mm; }
+.figs { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+.figs img { width: 100%; height: 44mm; object-fit: cover; border-radius: 2mm; border: 1px solid #1f2a3a; background: #fff; }
+.foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 8pt; color: #8193ad; border-top: 1px solid #1f2a3a; padding-top: 3mm; }
+.foot a { color: #9cc3ff; text-decoration: none; }
+</style></head>
+<body><div class="page">
+  <div>
+    <h1>Where to Look for Planet X</h1>
+    <div class="sub">A Bayesian map of where Planet Nine and Planet Y can still hide, a search plan with a proven guarantee,
+      and a search of real NASA SPHEREx images with a new exact fast-stacking algorithm.</div>
+  </div>
+  <img class="hero" src="../assets/demo_orbits.jpg" alt="">
+  <div class="grid">
+    <div class="kpi"><b>19 %</b><span>chance Planet Nine (Brown 2023 model) escaped ZTF, DES, Pan-STARRS and SPHEREx</span></div>
+    <div class="kpi"><b>0.003 %</b><span>gap between the greedy search plan and a proven upper bound on any plan</span></div>
+    <div class="kpi"><b>V = 18.3</b><span>depth of the real SPHEREx search (50 % completeness), validated with the instrument PSF</span></div>
+    <div class="kpi"><b>{{SPEEDUP}}×</b><span>faster shift-and-stack with identical results, from the new tree-stacking algorithm</span></div>
+  </div>
+  <div class="cols">
+    <div>
+      <h2>What was done</h2>
+      <ul>
+        <li><b>Bayesian posterior</b> over Brown's 100,000 reference Planet Nines, updated with each survey's null result; information per survey in bits.</li>
+        <li><b>Optimal search plan</b> (Koopman theory) certified by a linear-programming bound and a submodularity guarantee.</li>
+        <li><b>Orbit-clustering test</b> that corrects for where surveys actually looked.</li>
+        <li><b>Real SPHEREx search</b>: static-sky model, PSF matched filter, shift-and-stack over 22,000 trial orbits with exact parallax, thresholds from scrambled data, injected-planet completeness.</li>
+        <li><b>Tree stacking</b>: partial sums over time blocks are shared between orbits, giving the same maps as brute force with fewer additions.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What it found</h2>
+      <ul>
+        <li>SPHEREx halves the chance that Planet Y is still hiding (17 % → 8.6 %).</li>
+        <li>Clustering of the 59 bodies beyond 150 AU is matched by 0.8 % of random skies; for the 30 beyond 250 AU, 16 %.</li>
+        <li>All pilot candidates failed follow-up in other SPHEREx passes. {{FOLLOWUP}}</li>
+        <li>A complete two-pass search of the 90 % region: about {{COST}} CPU-hours.</li>
+        <li>No planet found: the result is a tested pipeline, measured limits and a costed plan.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="figs">
+    <img src="../assets/demo_plan.jpg" alt="">
+    <img src="../results/figures/fig_spherex_survey.png" alt="">
+  </div>
+  <div>
+    <h2>Beyond astronomy</h2>
+    <p>Finding a faint moving signal in noisy multi-band imagery, and proving what could have been seen, is the same problem as detecting methane plumes in hyperspectral satellite data, measuring the real detection limit of leak or wildfire monitoring, and planning sensor placement and infrastructure inspections.</p>
+  </div>
+  <div class="foot"><span><b>Ivan Chupryna</b> · JarsK · Ukraine</span>
+    <span><a href="https://github.com/jey4/JarsK-planet-x-spherex">github.com/jey4/JarsK-planet-x-spherex</a> · <a href="https://jey4.github.io/JarsK-planet-x-spherex/">live demo</a></span></div>
+</div></body></html>
