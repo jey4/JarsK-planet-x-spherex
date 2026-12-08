@@ -10,7 +10,7 @@ from astropy.io import fits
 from astropy.wcs import WCS
 from astropy.time import Time
 from astropy.coordinates import get_body_barycentric, solar_system_ephemeris
-from scipy.ndimage import map_coordinates, convolve, binary_erosion, binary_dilation, shift as ndshift
+from scipy.ndimage import map_coordinates, convolve, binary_erosion, binary_dilation, binary_fill_holes, shift as ndshift
 from scipy.interpolate import RegularGridInterpolator
 warnings.filterwarnings("ignore")
 solar_system_ephemeris.set("builtin")
@@ -94,7 +94,9 @@ def matched(F, RES, VARi, CK, use_epsf):
 
 def masks(good, starsig):
     STAR = binary_dilation(np.nan_to_num(starsig, nan=np.inf) > np.nanpercentile(starsig, 90), iterations=1)
-    EDGE = np.array([~binary_erosion(good[k], iterations=3) for k in range(good.shape[0])]); return STAR, EDGE
+    # erode only the frame's outer footprint: interior bad pixels are already excluded by zero weight,
+    # and eroding around each of them would discard most of a frame with scattered flags
+    EDGE = np.array([~binary_erosion(binary_fill_holes(good[k]), iterations=3) for k in range(good.shape[0])]); return STAR, EDGE
 
 
 def frame_snr(NUM, DEN, STAR, EDGE):

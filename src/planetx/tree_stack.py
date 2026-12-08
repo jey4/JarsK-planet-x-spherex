@@ -145,9 +145,39 @@ class TreeStacker:
             u = v > best; best[u] = v[u]; besti[u] = (j0 + k)[u]
         return best, besti
 
-    def search(self, L=None, mem_gb=2.5):
-        """Best SNR map over all trials and the index of the best trial, like Stacker.search()."""
+    def search(self, L=None, mem_gb=2.5, engine="auto"):
+        """Best SNR map over all trials and the index of the best trial, like Stacker.search().
+        engine: "numba" (compiled, parallel), "numpy", or "auto" (numba when installed)."""
+        if engine in ("auto", "numba") and _HAVE_NUMBA:
+            return self.search_blocks_numba(L=L, mem_gb=mem_gb)
+        if engine == "numba":
+            raise ImportError("numba is not installed: pip install numba")
         return self.search_blocks(L=L, mem_gb=mem_gb)
+
+    def search_blocks_numba(self, L=None, mem_gb=2.5):
+        """Same result as search_blocks(), with the per-orbit block additions and the SNR maximum fused
+        into one compiled, parallel loop (no temporary images)."""
+        n, R = self.n, self.R; T = len(self.O)
+        if L is None: L, _ = self.plan_blocks(mem_gb)
+        parts, kstart, kw, kh = [], [], [], []; INV, OY, OX = [], [], []; pos = 0; gk = 0
+        for a in range(0, self.nF, L):
+            b = min(self.nF, a + L); uk, inv, qx, qy = self._block_keys(a, b)
+            G = self._build(a, b, uk) if b - a > 1 else np.stack([self._leaf(a, k[:2]) for k in uk])
+            y0 = R + qy; x0 = R + qx
+            ylo = np.full(len(uk), 10**9); xlo = np.full(len(uk), 10**9); yhi = np.zeros(len(uk), int); xhi = np.zeros(len(uk), int)
+            np.minimum.at(ylo, inv, y0); np.minimum.at(xlo, inv, x0); np.maximum.at(yhi, inv, y0 + n); np.maximum.at(xhi, inv, x0 + n)
+            for k in range(len(uk)):
+                c = np.ascontiguousarray(G[k][:, ylo[k]:yhi[k], xlo[k]:xhi[k]]).ravel(); parts.append(c)
+                kstart.append(pos); kh.append(yhi[k] - ylo[k]); kw.append(xhi[k] - xlo[k]); pos += c.size
+            del G
+            INV.append(inv + gk); OY.append(y0 - ylo[inv]); OX.append(x0 - xlo[inv]); gk += len(uk)
+        store = np.concatenate(parts).astype(np.float32); del parts
+        best = np.full((n, n), -np.inf, np.float32); besti = np.zeros((n, n), np.int32)
+        _fused_search(store, np.asarray(kstart, np.int64), np.asarray(kw, np.int64), np.asarray(kh, np.int64),
+                      np.ascontiguousarray(np.array(INV, np.int64)), np.ascontiguousarray(np.array(OY, np.int64)),
+                      np.ascontiguousarray(np.array(OX, np.int64)), n, best, besti)
+        self.stats = {"trials": T, "block_len": L, "blocks": len(INV), "engine": "numba"}
+        return best, besti
 
     def search_tree(self, chunk=4000):
         """Full-depth tree (fewest additions, but memory-hungry; kept for reference)."""
@@ -167,3 +197,31 @@ class TreeStacker:
                 u = snr > best; best[u] = snr[u]; besti[u] = jj
             del G
         return best, besti
+
+
+try:
+    import numba as _nb
+    _HAVE_NUMBA = True
+
+    @_nb.njit(parallel=True, fastmath=False)
+    def _fused_search(store, kstart, kw, kh, inv, oy, ox, n, best, besti):
+        B, T = inv.shape
+        for y in _nb.prange(n):
+            sn = np.zeros(n, np.float64); sw = np.zeros(n, np.float64)
+            for j in range(T):
+                for x in range(n):
+                    sn[x] = 0.0; sw[x] = 0.0
+                for b in range(B):
+                    k = inv[b, j]; w = kw[k]; h = kh[k]
+                    base0 = kstart[k] + (oy[b, j] + y)*w + ox[b, j]; base1 = base0 + h*w
+                    for x in range(n):
+                        sn[x] += store[base0 + x]; sw[x] += store[base1 + x]
+                for x in range(n):
+                    if sw[x] > 0:
+                        v = sn[x]/np.sqrt(sw[x])
+                        if v > best[y, x]:
+                            best[y, x] = v; besti[y, x] = j
+                    elif 0.0 > best[y, x]:
+                        best[y, x] = 0.0; besti[y, x] = j
+except ImportError:  # pragma: no cover
+    _HAVE_NUMBA = False

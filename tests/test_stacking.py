@@ -40,3 +40,20 @@ def test_set_data_matches_rebuild():
     ts.set_data(S[perm], W[perm]); a, _ = ts.search()
     b, _ = TreeStacker(S[perm], W[perm], OFFf, 2, mjd=mjd).search()
     assert np.allclose(a, b, atol=1e-5)
+
+
+def test_numba_engine_matches_brute_force():
+    pytest.importorskip("numba")
+    S, W, OFFf, mjd, _ = synthetic_field(n=40, n_frames=24, n_trials=400, seed=6)
+    bf, _, _ = Stacker(S, W, OFFf, 2).search()
+    for L in (2, 8):
+        nb, _ = TreeStacker(S, W, OFFf, 2, mjd=mjd).search(L=L, engine="numba")
+        assert np.allclose(nb, bf, atol=1e-4)
+
+
+def test_fixed_edge_mask_keeps_interior():
+    from planetx.pipeline import masks
+    good = np.ones((1, 60, 60), bool); rng = np.random.default_rng(0)
+    good[0][rng.random((60, 60)) < 0.05] = False          # 5 % scattered bad pixels
+    _, EDGE = masks(good, np.zeros((60, 60)))
+    assert (~EDGE[0]).mean() > 0.75                        # only the outer 3-pixel border is cut

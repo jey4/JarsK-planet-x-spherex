@@ -1,0 +1,2 @@
+frames,mjd_first,mjd_last,trials,threshold_scrambled,detection_z,detection_x,detection_y,predicted_x,predicted_y,offset_px,best_orbit_distance_AU,true_distance_AU,valid_share_old_mask,valid_share_fixed_mask,track_snr_fixed_mask,search_seconds
+78,61215.953508099,61223.690904094,54942,5.002788543701172,10.979264259338379,80,71,79.60624867196893,71.05553307855588,0.39764812477883893,43.638425058637054,49.38809529417069,0.19826666666666665,0.6141777777777777,6.8462653160095215,65.12121963500977

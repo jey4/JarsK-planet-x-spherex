@@ -3,10 +3,11 @@
 # Where to Look for Planet X
 
 **Where can Planet Nine and Planet Y still hide, and how should we search for them?**<br>
-A Bayesian sky map, a search plan with a proven guarantee, a search of real NASA SPHEREx images, and a new exact fast-stacking algorithm.
+A Bayesian sky map, a search plan with a proven guarantee, a search of real NASA SPHEREx images, a new exact fast-stacking algorithm — and a blind recovery of the dwarf planet Haumea.
 
 [![Live demo](https://img.shields.io/badge/demo-live-f5a623?style=for-the-badge)](https://jey4.github.io/JarsK-planet-x-spherex/)
 [![Report](https://img.shields.io/badge/report-read-4c8eda?style=for-the-badge)](REPORT.md)
+[![Research note](https://img.shields.io/badge/research%20note-PDF-8a63d2?style=for-the-badge)](paper/note.pdf)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f?style=for-the-badge)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776ab?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
 [![Tests](https://github.com/jey4/JarsK-planet-x-spherex/actions/workflows/tests.yml/badge.svg)](https://github.com/jey4/JarsK-planet-x-spherex/actions/workflows/tests.yml)
@@ -34,6 +35,7 @@ This project asks four questions:
 
 | Question | Answer |
 |---|---|
+| Does the pipeline find a real distant body blindly? | **Yes: Haumea at 11.0σ**, 0.4 px from its predicted position |
 | Chance that Planet Nine (Brown 2023 model) escaped ZTF, DES, Pan-STARRS and SPHEREx | **19 %**, about 5:1 against the model as simulated |
 | Effect of SPHEREx on the chance that Planet Y is still hiding | **17 % → 8.6 %**, halved |
 | Greedy search plan vs. a proven upper bound on any plan | within **0.003 %** |
@@ -42,7 +44,7 @@ This project asks four questions:
 | False candidates after pipeline upgrade | **41 → 5** |
 | Pilot candidates surviving follow-up in other SPHEREx passes | **0** |
 | Survey candidates followed up | **34**: 22 testable, **0** confirmed |
-| New tree stacking vs. brute force | **3.5×** faster (2.6–4.4×), identical maps |
+| New tree stacking vs. brute force | **3.5×** faster (2.6–4.4×), identical maps; up to **4.9×** with the compiled kernel |
 | Cost of a complete two-pass search of the 90 % region | **~5,700 CPU-hours** with tree stacking (was ~19,000) |
 
 No planet was found. The outcome is a tested search pipeline, measured limits, and a costed plan for a complete search.
@@ -97,6 +99,14 @@ flowchart LR
 
 **5. Secular dynamics.** Gauss ring–ring averaging is validated against the analytic precession rate and Laplace–Lagrange theory.
 
+## Proof on a real object: Haumea, found blind
+
+To show that the search works on a real distant body, we pointed it at the dwarf planet **(136108) Haumea**. We took the 78 SPHEREx frames of its densest 8-day window in August 2026. The field was chosen to contain Haumea; the search itself was **blind**: every bound orbit at 35–65 au (54,942 trial orbits) over the whole field, with no use of Haumea's position or motion.
+
+<p align="center"><img src="results/figures/fig_haumea_blind.png" width="90%" alt="Blind recovery of Haumea"></p>
+
+The strongest signal in the field is **11.0σ**, against a 5.0σ maximum in a time-scrambled search, and it lies **0.4 pixels (2.5″)** from Haumea's position predicted from its orbit (NIMA v14, Lucky Star project). The test also exposed a bug: the frame-edge mask cut a 3-pixel ring around every interior bad pixel, discarding 80 % of the data in this field. The fix raises usable pixels from 20 % to 61 %; without it Haumea is not found.
+
 ## New: exact tree stacking
 
 Brute-force shift-and-stack adds every frame once for every trial orbit: *trials × frames* image additions. Over a few days, though, many different orbits move the image by exactly the same rounded amounts, so their partial sums are identical.
@@ -110,7 +120,7 @@ The offsets are exactly those of the brute-force search, so the result is identi
 
 <p align="center"><img src="results/figures/fig_tree_and_followup.png" width="90%" alt="Tree stacking speed and candidate follow-up"></p>
 
-On four real survey windows the search runs **2.6–4.4× faster** (median 3.5×), which cuts the estimated cost of a complete SPHEREx search for Planet Y from about 19,000 to about **5,700 CPU-hours**. Panel b shows the follow-up of all 34 survey candidates in their fields' other frames. One reached p = 0.03, about what chance gives among 22 tests, and none passes the threshold corrected for 34 candidates.
+On four real survey windows the search runs **2.6–4.4× faster** (median 3.5×); an optional compiled, parallel kernel (`pip install -e ".[fast]"`, Numba) adds 6–22 %, up to 4.9× on the pilot field. Memory traffic, not arithmetic, is now the limit., which cuts the estimated cost of a complete SPHEREx search for Planet Y from about 19,000 to about **5,700 CPU-hours**. Panel b shows the follow-up of all 34 survey candidates in their fields' other frames. One reached p = 0.03, about what chance gives among 22 tests, and none passes the threshold corrected for 34 candidates.
 
 ## Beyond astronomy
 
@@ -160,6 +170,7 @@ Run the tests with `pip install -e ".[test]" && pytest`. For the full analysis, 
 ├── data/                         Planet Y population, sky maps, distant-TNO elements
 ├── docs/index.html               interactive demo (served by GitHub Pages)
 ├── docs/onepager.pdf             one-page summary
+├── paper/note.pdf                research-note draft (RNAAS format)
 └── REPORT.md                     full report; every number footnoted to the run that produced it
 ```
 
@@ -181,6 +192,7 @@ Run the tests with `pip install -e ".[test]" && pytest`. For the full analysis, 
 - SPHEREx in-flight performance. [arXiv:2511.02985](https://arxiv.org/abs/2511.02985)
 - Distant TNO orbits — NASA/JPL Small-Body Database.
 - Zackay, B. & Ofek, E. O. (2017). An accurate and efficient algorithm for detection of radio bursts with an unknown dispersion measure. *ApJ* 835, 11.
+- Lucky Star project, (136108) Haumea orbit NIMA v14 — https://lesia.obspm.fr/lucky-star/obj.php?p=1522
 - Gupta, V., Bannister, K. W., Flynn, C. & James, C. (2025). Efficient Summation of Arbitrary Masks – ESAM. *PASA*.
 
 ## Citing
